@@ -2,20 +2,29 @@ const LS_KEY = 'synapse_uplink_packets_v1';
 const el = (id: string) =>
   document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null;
 
-function readAll() {
+type UplinkPacket = {
+  handle?: string;
+  story?: string;
+  title?: string;
+  content?: string;
+  link?: string;
+  ts: number;
+};
+
+function readAll(): UplinkPacket[] {
   try {
-    return JSON.parse(localStorage.getItem(LS_KEY) || '[]');
+    return JSON.parse(localStorage.getItem(LS_KEY) || '[]') as UplinkPacket[];
   } catch {
     return [];
   }
 }
-function writeAll(arr: unknown) {
+function writeAll(arr: UplinkPacket[]) {
   localStorage.setItem(LS_KEY, JSON.stringify(arr));
 }
 
 function render() {
   const list = document.getElementById('list')!;
-  const data = (readAll() as any[]).slice().reverse();
+  const data = readAll().slice().reverse();
   list.innerHTML = '';
   if (!data.length) {
     list.innerHTML =
@@ -46,7 +55,7 @@ function transmit() {
   const title = el('title') as HTMLInputElement;
   const content = el('content') as HTMLTextAreaElement;
   const link = el('link') as HTMLInputElement;
-  const packet = {
+  const packet: UplinkPacket = {
     handle: handle?.value.trim(),
     story: story?.value,
     title: title?.value.trim(),
@@ -55,7 +64,7 @@ function transmit() {
     ts: Date.now(),
   };
   const all = readAll();
-  (all as any[]).push(packet);
+  all.push(packet);
   writeAll(all);
   render();
   // Toast
@@ -76,10 +85,10 @@ function transmit() {
     } as CSSStyleDeclaration);
     document.body.appendChild(toast);
     setTimeout(() => toast.remove(), 1800);
-  } catch {}
+  } catch (e) { /* noop */ }
   try {
     chrome?.runtime?.sendMessage?.({ type: 'uplink:new-packet' });
-  } catch {}
+  } catch (e) { /* noop */ }
   if (title) title.value = '';
   if (content) content.value = '';
   if (link) link.value = '';

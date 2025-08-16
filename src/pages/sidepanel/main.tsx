@@ -3,7 +3,6 @@ import { createRoot } from 'react-dom/client';
 import '../popup/styles.css';
 import { Popup } from '../popup/popup';
 import { DiceRoller } from '../../components/DiceRoller';
-import ReactDOM from 'react-dom';
 
 function App() {
   const [showPopout, setShowPopout] = React.useState(false);

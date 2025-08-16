@@ -10,7 +10,7 @@ chrome.runtime.onInstalled.addListener(() => {
 });
 
 chrome.alarms.create('synapse-ping', { periodInMinutes: 30 });
-chrome.alarms.onAlarm.addListener((alarm: any) => {
+chrome.alarms.onAlarm.addListener((alarm: { name: string }) => {
   if (alarm.name === 'synapse-ping') {
     console.debug('Ping from Synapse Terminal');
   }
@@ -19,7 +19,7 @@ chrome.alarms.onAlarm.addListener((alarm: any) => {
 // Respect user opt-in on startup: show a notification they can click to open the panel (user gesture)
 try {
   chrome.runtime.onStartup.addListener(() => {
-    chrome.storage?.local?.get?.(['openOnStartup'], (data: any) => {
+    chrome.storage?.local?.get?.(['openOnStartup'], (data: { openOnStartup?: boolean }) => {
       if (data?.openOnStartup) {
         const id = 'synapse-startup';
         chrome.notifications?.create?.(id, {
@@ -58,10 +58,10 @@ try {
       console.warn('Side panel open on action click failed', e);
     }
   });
-} catch {}
+} catch (e) { /* noop */ }
 
 // Simple badge notification when a new uplink packet is saved from the Uplink page
-chrome.runtime.onMessage.addListener((msg: any) => {
+chrome.runtime.onMessage.addListener((msg: { type?: string; path?: string }) => {
   if (msg?.type === 'uplink:new-packet') {
     try {
       chrome.action.setBadgeText({ text: '•' });
