@@ -67,6 +67,17 @@ vite.config.ts         # Multi-entry build + portraits copy plugin
 
 See `docs/DEVOPS_MEMO.md` for CI/CD, packaging, and security notes plus questions for feedback.
 
+## Code review
+
+See `docs/CODE_REVIEW.md` for what to verify before approving a change and a short release checklist.
+
+## Changelog (recent)
+
+- inertial kermit (2025-08-16)
+  - Uplink Close handler moved into bundled code (CSP-safe) with side panel open fallbacks.
+  - Seeded docs: Lore Guide, Developer Roster, Forgotten Library hub (internal links).
+  - Icon pipeline now detects `public/images/synapse-software-logo.png` and logs source; icons regenerated at build.
+
 ## License
 
 Copyright © Synapse Comics. All rights reserved.

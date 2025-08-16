@@ -48,28 +48,23 @@ export function Popup() {
 
   // Helper: open side panel reliably with optional path
   const openSidePanel = (path?: string) => {
+    const c = (window as any).chrome;
+    // 1) Always ask background to open first for maximal reliability
+    try { c?.runtime?.sendMessage?.({ type: 'open-sidepanel', path }); } catch {}
+    // 2) Best-effort direct open without windowId
     try {
-      const c = (window as any).chrome;
-      if (!c?.sidePanel) return false;
-      if (path) c.sidePanel.setOptions?.({ path, enabled: true });
-      // Prefer opening without specifying windowId; Chrome resolves current window
-      const openPromise = c.sidePanel.open?.({});
-      if (openPromise?.catch) openPromise.catch(() => void 0);
-      return true;
-    } catch (e) {
-      try {
-        const c = (window as any).chrome;
-        // Fallback: try with current window id
-        c?.windows?.getCurrent?.({}, (w: any) => {
-          c?.sidePanel?.open?.({ windowId: w?.id })?.catch?.(() => void 0);
-        });
+      if (c?.sidePanel) {
+        if (path) c.sidePanel.setOptions?.({ path, enabled: true });
+        const p = c.sidePanel.open?.({});
+        if (p?.catch) p.catch(() => void 0);
         return true;
-      } catch {}
-    }
-    // Last resort: ask background to open (still counts as user gesture from popup click)
+      }
+    } catch {}
+    // 3) Fallback with windowId
     try {
-      const c = (window as any).chrome;
-      c?.runtime?.sendMessage?.({ type: 'open-sidepanel', path });
+      c?.windows?.getCurrent?.({}, (w: any) => {
+        c?.sidePanel?.open?.({ windowId: w?.id })?.catch?.(() => void 0);
+      });
       return true;
     } catch {}
     return false;
