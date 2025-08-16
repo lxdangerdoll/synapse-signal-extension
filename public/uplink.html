@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Community Uplink — Synapse Terminal</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cyan: #00ffff;
+        --pink: #ff6b6b;
+        --gold: #ffd700;
+        --bg: #0a0a0a;
+        --fg: #ffffff;
+        --muted: #b9c6d2;
+        --card: rgba(255, 255, 255, 0.05);
+        --br: 12px;
+        --gap: 14px;
+        --pad: 16px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          Inter,
+          system-ui,
+          Segoe UI,
+          Roboto;
+        background: radial-gradient(120% 120% at 0% 0%, #0f1720, #0a0a0a);
+        color: var(--fg);
+      }
+      header {
+        position: sticky;
+        top: 0;
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid rgba(0, 255, 255, 0.35);
+      }
+      .hdr {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo {
+        font-family: Orbitron, sans-serif;
+        letter-spacing: 0.08em;
+        color: var(--cyan);
+        text-decoration: none;
+        font-weight: 900;
+      }
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 24px 16px;
+      }
+      .title {
+        font-family: Orbitron, sans-serif;
+        font-size: 1.8rem;
+        margin: 16px 0;
+        background: linear-gradient(45deg, var(--cyan), var(--pink));
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 24px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid rgba(0, 255, 255, 0.2);
+        border-radius: var(--br);
+        padding: var(--pad);
+      }
+      .card h3 {
+        margin: 0 0 8px;
+        font-family: Orbitron, sans-serif;
+        color: var(--cyan);
+      }
+      label {
+        display: block;
+        font-size: 0.9rem;
+        color: var(--muted);
+        margin: 10px 0 6px;
+      }
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid rgba(0, 255, 255, 0.25);
+        background: transparent;
+        color: var(--fg);
+      }
+      textarea {
+        min-height: 120px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--gap);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 1px solid rgba(0, 255, 255, 0.35);
+        color: var(--fg);
+        background: transparent;
+        cursor: pointer;
+      }
+      .btn.primary {
+        background: linear-gradient(45deg, var(--cyan), #2dd4bf);
+        color: #001016;
+        border: none;
+      }
+      .btnbar {
+        display: flex;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .list {
+        display: grid;
+        gap: 12px;
+      }
+      .item {
+        display: grid;
+        grid-template-columns: 56px 1fr;
+        gap: 12px;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(0, 255, 255, 0.15);
+        padding: 10px;
+        border-radius: 12px;
+      }
+      .ph {
+        width: 56px;
+        height: 56px;
+        background: rgba(0, 255, 255, 0.15);
+        border-radius: 10px;
+      }
+      .meta {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+      .badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(0, 255, 255, 0.35);
+        color: var(--cyan);
+        font-size: 0.72rem;
+      }
+      footer {
+        margin: 32px 0 12px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      @media (max-width: 900px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="hdr">
+        <a class="logo" href="#">SYNAPSE TERMINAL — Uplink</a>
+        <div class="meta"><span class="badge">LIVE</span></div>
+      </div>
+    </header>
+    <main>
+      <h1 class="title">Community Uplink</h1>
+      <div style="display:flex; gap:8px; margin: 8px 0 16px;">
+        <button class="btn" id="closeBtn" title="Back to Terminal">Close</button>
+      </div>
+      <div class="grid">
+        <section class="card">
+          <h3>Send a Transmission</h3>
+          <p style="margin: 6px 0 12px; color: var(--muted)">
+            Share a theory, vote context, or attach a link to art. Your packet is stored locally and
+            can be exported as JSON.
+          </p>
+          <div class="row">
+            <div>
+              <label for="handle">Handle</label>
+              <input id="handle" placeholder="@callsign" />
+            </div>
+            <div>
+              <label for="story">Storyline</label>
+              <select id="story">
+                <option value="Wanderer">Wanderer</option>
+                <option value="Lyra-7">Lyra-7</option>
+                <option value="Keystone">Keystone</option>
+              </select>
+            </div>
+          </div>
+          <label for="title">Title</label>
+          <input id="title" placeholder="Transmission title" />
+          <label for="content">Message</label>
+          <textarea id="content" placeholder="Compose your packet…"></textarea>
+          <label for="link">Link (optional)</label>
+          <input id="link" placeholder="https://" />
+          <div class="btnbar">
+            <button class="btn primary" id="sendBtn">Transmit</button>
+            <button class="btn" id="exportBtn">Export JSON</button>
+            <button class="btn" id="clearBtn">Clear</button>
+          </div>
+        </section>
+        <aside class="card">
+          <h3>Recent Packets</h3>
+          <div id="list" class="list" aria-live="polite"></div>
+        </aside>
+      </div>
+      <footer>© Synapse Comics — Build the Signal.</footer>
+    </main>
+  <script src="assets/uplink.js" type="module"></script>
+  </body>
+</html>

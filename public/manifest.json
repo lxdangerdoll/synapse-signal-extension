@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Synapse Terminal",
+  "description": "Synapse Comics — Live Signal Feed, Deep Archive, Crew Roster, Uplink.",
+  "version": "0.1.0",
+  "action": {
+    "default_title": "Open Synapse Terminal",
+    "default_popup": "popup.html"
+  },
+  "permissions": ["storage", "alarms", "notifications", "sidePanel"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

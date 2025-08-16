@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>The Forgotten Library</title>
+	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Cinzel:wght@400;700&family=Inter:wght@400&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+	<style>
+		:root { --bg:#1a202c; --surface:#2d3748; --primary:#a0aec0; --accent:#f6ad55; --text:#e2e8f0; --border:#4a5568; --cyan:#00ffff; }
+		body { background:var(--bg); color:var(--text); font-family:'Cormorant Garamond',serif; margin:0; line-height:1.7; }
+		header { text-align:center; padding:32px 16px 8px; }
+		h1 { font-family:'Cinzel',serif; font-size:2.4rem; margin:0 0 6px; }
+		header p { color:var(--primary); font-style:italic; margin:0; }
+		.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; max-width:1100px; margin:0 auto; padding:16px; }
+		.card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:16px; }
+		.card h2 { font-family:'Cinzel',serif; font-size:1.2rem; color:var(--accent); margin:0 0 8px; }
+		.card p { font-family:Inter,system-ui,sans-serif; font-size:0.95rem; color:var(--primary); margin:0 0 12px; }
+		.card a { display:inline-block; color:var(--text); border:1px solid var(--accent); padding:6px 10px; border-radius:6px; text-decoration:none; }
+		.shelf { grid-column:1 / -1; text-align:center; color:var(--cyan); font-family:Orbitron,monospace; border-bottom:1px solid var(--border); padding:8px 0; margin-top:8px; }
+	</style>
+	<meta name="robots" content="noindex" />
+	<meta name="color-scheme" content="dark" />
+	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:;" />
+</head>
+<body>
+	<header>
+		<h1>The Forgotten Library</h1>
+		<p>Where all stories live.</p>
+	</header>
+		<main class="grid">
+			<div class="shelf">Core Guides</div>
+			<article class="card"><h2>Grand Lore Guide</h2><p>Abbreviated Concordance, ethics, and glossary for quick reference.</p><a href="./synapse-spark-of-rebellion-lore-guide.html" target="_blank" rel="noreferrer">Open</a></article>
+
+			<div class="shelf">Dossiers</div>
+			<article class="card"><h2>Synapse Sailors</h2><p>Active intelligence dossier on the Second Union field team.</p><a href="./synapse-sailors-dossier.html" target="_blank" rel="noreferrer">Open</a></article>
+
+			<div class="shelf">Studio</div>
+			<article class="card"><h2>Developer Roster</h2><p>Initial seed of the collaboration collective. Expand as profiles arrive.</p><a href="./synapse_studios_developer_roster.html" target="_blank" rel="noreferrer">Open</a></article>
+		</main>
+</body>
+</html>
