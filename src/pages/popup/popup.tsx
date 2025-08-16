@@ -48,30 +48,25 @@ export function Popup() {
 
   // Helper: open side panel reliably with optional path
   const openSidePanel = (path?: string) => {
+    const c = chrome;
+    // 1) Always ask background to open first for maximal reliability
+  try { c?.runtime?.sendMessage?.({ type: 'open-sidepanel', path }); } catch (e) { /* noop */ }
+    // 2) Best-effort direct open without windowId
     try {
-      const c = (window as any).chrome;
-      if (!c?.sidePanel) return false;
-      if (path) c.sidePanel.setOptions?.({ path, enabled: true });
-      // Prefer opening without specifying windowId; Chrome resolves current window
-      const openPromise = c.sidePanel.open?.({});
-      if (openPromise?.catch) openPromise.catch(() => void 0);
-      return true;
-    } catch (e) {
-      try {
-        const c = (window as any).chrome;
-        // Fallback: try with current window id
-        c?.windows?.getCurrent?.({}, (w: any) => {
-          c?.sidePanel?.open?.({ windowId: w?.id })?.catch?.(() => void 0);
-        });
+      if (c?.sidePanel) {
+        if (path) c.sidePanel.setOptions?.({ path, enabled: true });
+        const p = c.sidePanel.open?.({});
+        if (p?.catch) p.catch(() => void 0);
         return true;
-      } catch {}
-    }
-    // Last resort: ask background to open (still counts as user gesture from popup click)
-    try {
-      const c = (window as any).chrome;
-      c?.runtime?.sendMessage?.({ type: 'open-sidepanel', path });
-      return true;
+      }
     } catch {}
+    // 3) Fallback with windowId
+    try {
+      c?.windows?.getCurrent?.({}, (w: { id?: number } | null) => {
+        c?.sidePanel?.open?.({ windowId: w?.id })?.catch?.(() => void 0);
+      });
+      return true;
+    } catch (e) { /* noop */ }
     return false;
   };
 
@@ -90,8 +85,8 @@ export function Popup() {
   // Auto-open the Side Panel when the popup is opened (toolbar icon click)
   useEffect(() => {
     try {
-  openSidePanel('sidepanel.html');
-    } catch {}
+      openSidePanel('sidepanel.html');
+    } catch (e) { /* noop */ }
   }, []);
 
   useEffect(() => {
@@ -112,18 +107,18 @@ export function Popup() {
   // Load and persist the "open on startup" preference
   useEffect(() => {
     try {
-      const c = (window as any).chrome;
-      c?.storage?.local?.get?.(['openOnStartup'], (data: any) => {
+      const c = chrome;
+      c?.storage?.local?.get?.(['openOnStartup'], (data: { openOnStartup?: boolean }) => {
         if (typeof data?.openOnStartup === 'boolean') setOpenOnStartup(!!data.openOnStartup);
       });
-    } catch {}
+    } catch (e) { /* noop */ }
   }, []);
 
   useEffect(() => {
     try {
-      const c = (window as any).chrome;
+      const c = chrome;
       c?.storage?.local?.set?.({ openOnStartup });
-    } catch {}
+    } catch (e) { /* noop */ }
   }, [openOnStartup]);
 
   const openDoc = (url: string) => {
@@ -343,7 +338,7 @@ export function Popup() {
                     checked={sailorsMode}
                     onChange={(e) => setSailorsMode(e.target.checked)}
                   />
-                  Enable "Synapse Sailors" mode (YA-friendly)
+                  Enable &quot;Synapse Sailors&quot; mode (YA-friendly)
                 </label>
                 <div style={{ fontSize: 12, opacity: 0.9 }}>
                   This mode brightens colors and uses a playful vibe inspired by the Synapse Sailors — Maya, Kenji, and Lex.
@@ -437,9 +432,12 @@ export function Popup() {
                   className="pill"
                   onClick={() => {
                     try {
-                      const c = (window as any).chrome;
+                      const c = chrome;
                       // Fallback: open the uplink page in a new tab
-                      c?.tabs?.create?.({ url: c?.runtime?.getURL?.('uplink.html') });
+                      const href = c?.runtime?.getURL?.('uplink.html');
+                      if (typeof href === 'string') {
+                        c?.tabs?.create?.({ url: href });
+                      }
                     } catch {}
                   }}
                 >

@@ -11,6 +11,11 @@
   "lint": "eslint . --ext .ts,.tsx --max-warnings=0 || npx -y eslint . --ext .ts,.tsx --max-warnings=0",
   "format": "prettier --write \"**/*.{ts,tsx,js,jsx,css,html,json,md,yml,yaml}\" || npx -y prettier --write \"**/*.{ts,tsx,js,jsx,css,html,json,md,yml,yaml}\"",
   "package": "node ./scripts/package.mjs",
+  "screenshots": "node ./scripts/generate-screenshots.mjs",
+  "theme:build": "node ./scripts/build-theme.mjs",
+  "theme:package": "node ./scripts/package-theme.mjs",
+  "theme:build:daybreak": "node ./scripts/build-theme-daybreak.mjs",
+  "theme:package:daybreak": "node ./scripts/package-theme-daybreak.mjs",
   "postversion": "node ./scripts/sync-version.mjs && git add public/manifest.json || exit 0"
   },
   "dependencies": {
